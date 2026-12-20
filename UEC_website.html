@@ -3,12 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="UEC – Unidade de Engenharia e Construções (Maputo, Moçambique). Construção civil, estradas, pontes, saneamento, infraestruturas e fábrica de blocos e pavês. Disponíveis para concursos e obras nacionais e internacionais."/>
-  <meta name="author" content="UEC – Unidade de Engenharia e Construções"/>
-  <meta property="og:title" content="UEC – Unidade de Engenharia e Construções"/>
-  <meta property="og:description" content="Engenharia e construção civil em Moçambique. Equipa técnica disponível para obras e concursos nacionais e internacionais."/>
-  <meta property="og:image" content="Img/PrimeiraSmbra.jpg"/>
-  <meta property="og:type" content="website"/>
+  <meta nome="description" content="Engenharia e Construções">
+  <meta nome="author" content="Eng.º Francisco">
   <title>UEC – Unidade de Engenheiro e Construções</title>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;600;800&family=Lato:wght@300;400;700&family=Bebas+Neue&display=swap" rel="stylesheet"/>
   <style>
@@ -219,26 +215,16 @@
     .photo-frame { position: relative; width: 100%; height: 270px; overflow: hidden; background: #e5e5e5; }
     .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .team-info {
-      padding: 1.2rem 1.2rem 1.6rem;
+      padding: 1.1rem 1.9rem 1.6rem;
       border-top: 3px solid var(--verde-claro);
     }
-    .team-info { text-align: center; }
     .team-info h3 {
       font-family: 'Barlow Condensed', sans-serif;
-      font-size: 1.35rem; font-weight: 800; line-height: 1.15;
-      letter-spacing: .5px;
+      font-size: 0.78rem; font-weight: 799;
       text-transform: uppercase; color: var(--escuro);
-      margin-top: .4rem;
+      margin-top: .6rem;
     }
-    .team-info p { font-size: .92rem; font-weight: 700; color: #3a5a3d; margin-top: .45rem; line-height: 1.35; }
-    .photo-frame .foto-vazia {
-      position: absolute; inset: 0; display: none;
-      align-items: center; justify-content: center;
-      background: linear-gradient(160deg, var(--escuro), var(--verde));
-      color: var(--verde-menta); font-family: 'Barlow Condensed', sans-serif;
-      font-size: 4rem; font-weight: 800; letter-spacing: 3px;
-    }
-    .photo-frame.sem-foto .foto-vazia { display: flex; }
+    .team-info p { font-size: .82rem; color: #7a8f7b; margin-top: .3rem; }
     .team-badge {
       display: inline-block;
       background: var(--verde); color: #fff;
@@ -610,23 +596,7 @@
       .lightbox { padding: 1rem; gap: .3rem; }
     }
 
-    /* ── EXTRAS (serviços / concursos) ── */
-    #servicos { background: var(--branco); }
-    .serv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
-    .serv-card { background: #fff; border-radius: 10px; padding: 1.8rem; border-top: 4px solid var(--verde-claro); box-shadow: 0 4px 20px rgba(0,0,0,.07); }
-    .serv-card .s-icon { font-size: 2rem; margin-bottom: .8rem; }
-    .serv-card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.35rem; font-weight: 800; text-transform: uppercase; margin-bottom: .5rem; }
-    .serv-card p { font-size: .9rem; color: #5a6b5b; line-height: 1.6; }
-    #concursos { background: var(--escuro); text-align: center; }
-    #concursos .section-title { color: #fff; }
-    #concursos .section-label { color: var(--verde-claro); }
-    #concursos .section-sub { color: rgba(255,255,255,.7); margin: 0 auto 2rem; }
-    .conc-pontos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; max-width: 1000px; margin: 0 auto 2.2rem; text-align: left; }
-    .conc-pontos div { border: 1px solid rgba(109,191,103,.25); border-radius: 6px; padding: 1.1rem 1.2rem; color: rgba(255,255,255,.8); font-size: .9rem; line-height: 1.5; }
-    .conc-pontos strong { display: block; color: var(--verde-claro); font-family: 'Barlow Condensed', sans-serif; font-size: 1.15rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: .3rem; }
-
     /* ── RESPONSIVE ── */
-    @media (max-width: 1250px) { .team-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 900px) {
       #sobre, #blocos, .projeto-intro, .contato-wrapper {
         grid-template-columns: 1fr; gap: 2rem;
@@ -681,12 +651,10 @@
   </div>
   <ul>
     <li><a href="#sobre">Sobre Nós</a></li>
-    <li><a href="#servicos">Serviços</a></li>
-    <li><a href="#equipe">Equipa</a></li>
+    <li><a href="#equipe">Equipe</a></li>
     <li><a href="#projeto">Projectos</a></li>
     <li><a href="#blocos">Materiais</a></li>
     <li><a href="#biblioteca">Biblioteca</a></li>
-    <li><a href="#concursos">Concursos</a></li>
     <li><a href="#contato">Contacto</a></li>
   </ul>
 </nav>
@@ -697,7 +665,6 @@
   <h1>Construímos o<br><span>presente, projetamos</span><br>o Futuro!</h1>
   <p>Da fundação ao tecto, das estradas às pontes — a UEC transforma visões em obras reais com tecnologia, rigor e profissionalismo.</p>
   <a href="#contato" class="btn-primary">Solicitar Orçamento</a>
-  <p style="margin:1.4rem auto 0;font-size:.95rem;letter-spacing:1px;">Moçambique · África Austral · Projectos internacionais</p>
   <div class="scroll-indicator">
     <span style="font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.5);">Desça para conhecer</span>
     <span style="color:rgba(255,255,255,.5);font-size:1.3rem;">▾</span>
@@ -722,57 +689,46 @@
   </div>
 </section>
 
-<!-- SERVIÇOS -->
-<section id="servicos">
-  <div class="text-center">
-    <p class="section-label">O Que Fazemos</p>
-    <h2 class="section-title">Os Nossos <span>Serviços</span></h2>
-    <p class="section-sub">Soluções de engenharia e construção, do projecto à entrega, para clientes públicos e privados, em Moçambique e no estrangeiro.</p>
-  </div>
-  <div class="serv-grid">
-    <div class="serv-card"><div class="s-icon">🏢</div><h3>Edifícios & Obras Institucionais</h3><p>Casas, prédios e edifícios institucionais, da fundação ao acabamento e entrega.</p></div>
-    <div class="serv-card"><div class="s-icon">🛣️</div><h3>Estradas & Infraestruturas</h3><p>Estradas, pontes e obras de infraestruturas, com supervisão técnica no terreno.</p></div>
-    <div class="serv-card"><div class="s-icon">💧</div><h3>Água & Saneamento</h3><p>Sistemas hidráulicos, de abastecimento de água e de saneamento.</p></div>
-    <div class="serv-card"><div class="s-icon">⚡</div><h3>Electricidade & Telecomunicações</h3><p>Instalações eléctricas, energia e telecomunicações.</p></div>
-    <div class="serv-card"><div class="s-icon">📐</div><h3>Planificação & Orçamento</h3><p>Projecto, planificação física, orçamentação e fiscalização de obras.</p></div>
-    <div class="serv-card"><div class="s-icon">🧱</div><h3>Blocos & Pavês</h3><p>Fabrico próprio de blocos de concreto e pavês, para fornecimento a obras de qualquer dimensão.</p></div>
-  </div>
-</section>
-
 <!-- EQUIPE -->
 <section id="equipe">
   <div class="text-center">
     <p class="section-label">Os Nossos Especialistas</p>
-    <h2 class="section-title">A Nossa <span>Equipa</span></h2>
+    <h2 class="section-title">A Nossa <span>Equipe</span></h2>
     <p class="section-sub">Profissionais qualificados e comprometidos em entregar soluções inteligentes e inovadoras, prontos para transformar o seu projecto numa realidade.</p>
   </div>
   <div class="team-grid">
     <div class="team-card">
+      <!-- AJUSTE AQUI: o número depois de "center" controla o enquadramento vertical da foto.
+           0% = mostra o topo da foto | 100% = mostra a base da foto | 50% = centro.
+           Mude só o número (ex: 30%) e grave o ficheiro para reposicionar. -->
       <div class="photo-frame">
-        <img src="Img/Patricio.jpg" alt="Eng.º Patrício Pires" loading="lazy" onerror="this.parentNode.classList.add('sem-foto');this.remove()" style="object-position: center 50%;"/>
-      <div class="foto-vazia">PP</div>
+        <img src="fotoimagem" alt="Engenheiro" style="object-position: center 50%;"/>
       </div>
       <div class="team-info">
         <h3>Eng.º Patrício Pires</h3>
         <p>Director Geral & Engenheiro Civil</p>
-        <span class="team-badge">UEC · Direcção</span>
+        <span class="team-badge">UEC · Direção</span>
       </div>
     </div>
     <div class="team-card">
+       <!--AJUSTE AQUI: o número depois de "center" controla o enquadramento vertical da foto.
+           0% = mostra o topo da foto | 100% = mostra a base da foto | 50% = centro.
+           Mude só o número (ex: 30%) e grave o ficheiro para reposicionar. -->
       <div class="photo-frame">
-        <img src="Img/Eusebio.jpg" alt="ARQ. Eusébio Francisco" loading="lazy" onerror="this.parentNode.classList.add('sem-foto');this.remove()" style="object-position: center 20%;"/>
-      <div class="foto-vazia">EF</div>
+        <img src="Img/Eusebio.jpg" alt="Engenheiro" style="object-position: center 20%;"/>
       </div>
       <div class="team-info">
         <h3>ARQ. Eusébio Francisco</h3>
-        <p>Director Técnico & Arquitecto e Planificador Físico</p>
-        <span class="team-badge">UEC · Direcção</span>
+        <p>Director Técnico & Arquitecto e Planificador Fisico</p>
+        <span class="team-badge">UEC · Direção</span>
       </div>
     </div>
     <div class="team-card">
+      <!-- AJUSTE AQUI: o número depois de "center" controla o enquadramento vertical da foto.
+           0% = mostra o topo da foto | 100% = mostra a base da foto | 50% = centro.
+           Mude só o número (ex: 30%) e grave o ficheiro para reposicionar. -->
       <div class="photo-frame">
-        <img src="Img/Eng_Meneses.jpg" alt="Eng.º Meneses Chave" loading="lazy" onerror="this.parentNode.classList.add('sem-foto');this.remove()" style="object-position: center 50%;"/>
-      <div class="foto-vazia">MC</div>
+        <img src="Img/Eng_Meneses.jpg" alt="Engenheiro" style="object-position: center 10%;"/>
       </div>
       <div class="team-info">
         <h3>Eng.º Meneses Chave</h3>
@@ -781,9 +737,11 @@
       </div>
     </div>
     <div class="team-card">
+      <!-- AJUSTE AQUI: o número depois de "center" controla o enquadramento vertical da foto.
+           0% = mostra o topo da foto | 100% = mostra a base da foto | 50% = centro.
+           Mude só o número (ex: 30%) e grave o ficheiro para reposicionar. -->
       <div class="photo-frame">
-        <img src="Img/Sarmento.jpg" alt="Eng.º Lucilio Sarmento" loading="lazy" onerror="this.parentNode.classList.add('sem-foto');this.remove()" style="object-position: center 08%;"/>
-      <div class="foto-vazia">LS</div>
+        <img src="Img/Sarmento.jpg" alt="Engenheiro" style="object-position: center 08%;"/>
       </div>
       <div class="team-info">
         <h3>Eng.º Lucilio Sarmento</h3>
@@ -792,20 +750,24 @@
       </div>
     </div>
     <div class="team-card">
+      <!-- AJUSTE AQUI: o número depois de "center" controla o enquadramento vertical da foto.
+           0% = mostra o topo da foto | 100% = mostra a base da foto | 50% = centro.
+           Mude só o número (ex: 30%) e grave o ficheiro para reposicionar. -->
       <div class="photo-frame">
-        <img src="Img/Orlando.jpg" alt="Eng.º Orlando Mutuali" loading="lazy" onerror="this.parentNode.classList.add('sem-foto');this.remove()" style="object-position: center 13%;"/>
-      <div class="foto-vazia">OM</div>
+        <img src="Img/Orlando.jpg" alt="Engenheiro" style="object-position: center 13%;"/>
       </div>
       <div class="team-info">
         <h3>Eng.º Orlando Mutuali</h3>
-        <p>Engenheiro Electrónico & Telecomunicações</p>
+        <p>Engenheiro Electronico & Telecomunicações</p>
         <span class="team-badge">UEC · Energia e Electricidade</span>
       </div>
     </div>
     <div class="team-card">
+      <!-- AJUSTE AQUI: o número depois de "center" controla o enquadramento vertical da foto.
+           0% = mostra o topo da foto | 100% = mostra a base da foto | 50% = centro.
+           Mude só o número (ex: 30%) e grave o ficheiro para reposicionar. -->
       <div class="photo-frame">
-        <img src="Img/Benedito.jpg" alt="Benedito Dauene" loading="lazy" onerror="this.parentNode.classList.add('sem-foto');this.remove()" style="object-position: center 06%;"/>
-      <div class="foto-vazia">BD</div>
+        <img src="Img/Francisco.jpg" alt="Engenheiro" style="object-position: center 06%;"/>
       </div>
       <div class="team-info">
         <h3>Benedito Dauene</h3>
@@ -814,9 +776,11 @@
       </div>
     </div>
     <div class="team-card">
+      <!-- AJUSTE AQUI: o número depois de "center" controla o enquadramento vertical da foto.
+           0% = mostra o topo da foto | 100% = mostra a base da foto | 50% = centro.
+           Mude só o número (ex: 30%) e grave o ficheiro para reposicionar. -->
       <div class="photo-frame">
-        <img src="Img/Xadreque.jpg" alt="Eng.º Xadreque Pedro" loading="lazy" onerror="this.parentNode.classList.add('sem-foto');this.remove()" style="object-position: center 50%;"/>
-      <div class="foto-vazia">XP</div>
+        <img src="Img/MINEZES.jpeg" alt="Engenheiro" style="object-position: center 50%;"/>
       </div>
       <div class="team-info">
         <h3>Eng.º Xadreque Pedro</h3>
@@ -825,20 +789,24 @@
       </div>
     </div>
     <div class="team-card">
+      <!-- AJUSTE AQUI: o número depois de "center" controla o enquadramento vertical da foto.
+           0% = mostra o topo da foto | 100% = mostra a base da foto | 50% = centro.
+           Mude só o número (ex: 30%) e grave o ficheiro para reposicionar. -->
       <div class="photo-frame">
-        <img src="Img/Assuate.jpg" alt="Sérgio Momade" loading="lazy" onerror="this.parentNode.classList.add('sem-foto');this.remove()" style="object-position: center 28%;"/>
-      <div class="foto-vazia">SM</div>
+        <img src="Img/Assuate.jpg" alt="Engenheiro" style="object-position: center 28%;"/>
       </div>
       <div class="team-info">
         <h3>Sérgio Momade</h3>
-        <p>Encarregado de Equipa</p>
-        <span class="team-badge">UEC · Supervisão e Coordenação de Equipa</span>
+        <p>Encarregado de Equpe</p>
+        <span class="team-badge">UEC · Supervisão e Coordenação de Equipe</span>
       </div>
     </div>
     <div class="team-card">
+      <!-- AJUSTE AQUI: o número depois de "center" controla o enquadramento vertical da foto.
+           0% = mostra o topo da foto | 100% = mostra a base da foto | 50% = centro.
+           Mude só o número (ex: 30%) e grave o ficheiro para reposicionar. -->
       <div class="photo-frame">
-        <img src="Img/Coimbra.jpg" alt="Júlio Coimbra" loading="lazy" onerror="this.parentNode.classList.add('sem-foto');this.remove()" style="object-position: center 26%;"/>
-      <div class="foto-vazia">JC</div>
+        <img src="Img/Coimbra.jpg" alt="Chefe de Assuntos Sociais" style="object-position: center 26%;"/>
       </div>
       <div class="team-info">
         <h3>Júlio Coimbra</h3>
@@ -847,9 +815,11 @@
       </div>
     </div>
     <div class="team-card">
+      <!-- AJUSTE AQUI: o número depois de "center" controla o enquadramento vertical da foto.
+           0% = mostra o topo da foto | 100% = mostra a base da foto | 50% = centro.
+           Mude só o número (ex: 30%) e grave o ficheiro para reposicionar. -->
       <div class="photo-frame">
-        <img src="Img/Helder.jpg" alt="Hélder Menezes" loading="lazy" onerror="this.parentNode.classList.add('sem-foto');this.remove()" style="object-position: center 27%;"/>
-      <div class="foto-vazia">HM</div>
+        <img src="Img/Helder.jpg" alt="Recursos Humanos" style="object-position: center 27%;"/>
       </div>
       <div class="team-info">
         <h3>Hélder Menezes</h3>
@@ -909,8 +879,10 @@
         <p>Pintura e acabamentos finais, vistoria técnica de conformidade e entrega oficial da obra ao cliente com todas as certificações e garantias exigidas.</p>
       </div>
     </div>
+
+    </div>
   </div>
-</section>
+  </section>
 
 <!-- MATERIAIS / BLOCOS -->
 <section id="blocos">
@@ -995,20 +967,6 @@
   <div class="gallery-grid" id="gallery"></div>
 </section>
 
-<!-- CONCURSOS / INTERNACIONAL -->
-<section id="concursos">
-  <p class="section-label">Obras Nacionais e Internacionais</p>
-  <h2 class="section-title">Disponíveis para <span>Concursos e Contratação</span></h2>
-  <p class="section-sub">A UEC concorre a obras e concursos públicos e privados, em Moçambique e no estrangeiro, e disponibiliza a sua equipa técnica para contratação.</p>
-  <div class="conc-pontos">
-    <div><strong>Equipa Multidisciplinar</strong>Engenharia civil, hidráulica, electrónica e telecomunicações, infraestruturas e arquitectura.</div>
-    <div><strong>Portfólio Comprovado</strong>Obras institucionais documentadas fase a fase, da fundação à entrega.</div>
-    <div><strong>Produção Própria</strong>Fábrica de blocos e pavês, com capacidade para grandes encomendas.</div>
-    <div><strong>Resposta Directa</strong>Contacto por e-mail e WhatsApp para propostas, concursos e pedidos de equipa técnica.</div>
-  </div>
-  <a href="#contato" class="btn-primary" onclick="document.getElementById('f-tipo').value='Concurso / Obra internacional'">Enviar Proposta ou Convite</a>
-</section>
-
 <!-- CONTATO -->
 <section id="contato">
   <div class="contato-wrapper">
@@ -1023,7 +981,7 @@
         </div>
         <div class="contact-item">
           <div class="ci-icon">📞</div>
-          <div><h4>Telefone / WhatsApp</h4><p>+258 84 620 2909 · Seg–Sext, 08h–15h</p></div>
+          <div><h4>Telefone / WhatsApp</h4><p>+258846202909 · Seg–Sext, 08h–15h</p></div>
         </div>
         <div class="contact-item">
           <div class="ci-icon">✉️</div>
@@ -1040,24 +998,20 @@
       <div class="form-row">
         <div class="form-group">
           <label>Nome Completo</label>
-          <input type="text" id="f-nome" placeholder="O seu nome"/>
+          <input type="text" placeholder="O seu nome"/>
         </div>
         <div class="form-group">
           <label>Telefone / WhatsApp</label>
-          <input type="tel" id="f-tel" placeholder="+258 ..."/>
+          <input type="tel" placeholder="+258 ..."/>
         </div>
       </div>
       <div class="form-group">
         <label>E-mail</label>
-        <input type="email" id="f-email" placeholder="email@exemplo.com"/>
-      </div>
-      <div class="form-group">
-        <label>País / Cidade da Obra</label>
-        <input type="text" id="f-local" placeholder="Ex.: Maputo, Moçambique"/>
+        <input type="email" placeholder="email@exemplo.com"/>
       </div>
       <div class="form-group">
         <label>Tipo de Projecto</label>
-        <select id="f-tipo">
+        <select>
           <option value="">Seleccione o tipo de obra...</option>
           <option>Casa Residencial</option>
           <option>Prédio / Edifício</option>
@@ -1067,14 +1021,12 @@
           <option>Encomenda de Blocos UEC</option>
           <option>Encomenda de Pavês UEC</option>
           <option>Encomenda de Blocos & Pavês UEC</option>
-          <option>Concurso / Obra internacional</option>
-          <option>Contratação de equipa técnica</option>
           <option>Outro</option>
         </select>
       </div>
       <div class="form-group">
         <label>Mensagem</label>
-        <textarea id="f-msg" placeholder="Descreva o seu projecto, localização, área aproximada..."></textarea>
+        <textarea placeholder="Descreva o seu projecto, localização, área aproximada..."></textarea>
       </div>
       <button class="btn-primary" style="width:100%;" onclick="submitForm()">
         📲 Enviar via WhatsApp &amp; E-mail
@@ -1148,7 +1100,7 @@
         'Img/INSS38.jpg',
         'Img/INSS39.jpg',
         'Img/INSS40.jpg',
-        'Img/Vistoria_e_Entrega.jpg' // obra concluída/entregue → capa 
+        'Img/Vistoria e Entrega.jpg' // obra concluída/entregue → capa 
     ]
       }
    
@@ -1249,9 +1201,12 @@
   // Form — envio para WhatsApp + Email
   function submitForm() {
     // Recolher dados do formulário
-    const v = id => document.getElementById(id).value.trim();
-    const nome = v('f-nome'), telefone = v('f-tel'), email = v('f-email');
-    const local = v('f-local'), tipo = v('f-tipo'), mensagem = v('f-msg');
+    const inputs = document.querySelectorAll('.form-card input, .form-card select, .form-card textarea');
+    const nome     = inputs[0].value.trim();
+    const telefone = inputs[1].value.trim();
+    const email    = inputs[2].value.trim();
+    const tipo     = inputs[3].value.trim();
+    const mensagem = inputs[4].value.trim();
 
     if (!nome || !tipo) {
       alert('Por favor, preencha pelo menos o Nome e o Tipo de Projecto.');
@@ -1273,7 +1228,6 @@
 📞 *Telefone/WhatsApp:* ${telefone || '—'}
 📧 *E-mail:* ${email || '—'}
 🏠 *Tipo de Projecto:* ${tipo || '—'}
-📍 *País/Cidade da Obra:* ${local || '—'}
 ━━━━━━━━━━━━━━━━━━━━
 📝 *Mensagem:*
 ${mensagem || '(sem mensagem adicional)'}
@@ -1291,7 +1245,6 @@ Nome: ${nome || '—'}
 Telefone/WhatsApp: ${telefone || '—'}
 E-mail do Cliente: ${email || '—'}
 Tipo de Projecto: ${tipo || '—'}
-País/Cidade da Obra: ${local || '—'}
 --------------------------------
 Mensagem:
 ${mensagem || '(sem mensagem adicional)'}
@@ -1322,7 +1275,6 @@ Recebido em: ${dataHora}`;
         'Telefone/WhatsApp': telefone || '—',
         email: email || 'não indicado',
         'Tipo de Projecto': tipo,
-        'País/Cidade da Obra': local || '—',
         'Mensagem': mensagem || '(sem mensagem adicional)',
         'Data': dataHora
       })
