@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta nome="description" content="Engenharia e Construções">
+  <meta nome="author" content="Eng.º Francisco">
+  <title>UEC – Unidade de Engenheiro e Construções</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;600;800&family=Lato:wght@300;400;700&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --verde: #3a7d44;
+      --verde-claro: #6dbf67;
+      --verde-menta: #a8d5a2;
+      --branco: #f5f7f4;
+      --cinza: #e8ede6;
+      --escuro: #1c2b1e;
+      --dourado: #c8a951;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--branco);
+      color: var(--escuro);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 999;
+      background: rgba(28,43,30,0.96);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 100px;
+      border-bottom: 3px solid var(--verde-claro);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: .1rem;
+    }
+    .nav-logo .logo-img {
+      display: flex; align-items: center;
+    }
+    .nav-logo .logo-img img {
+      height: 96px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .nav-logo .sigla {
+      font-family: 'Bebas Neue', 'Barlow Condensed', sans-serif;
+      font-size: 700%; font-weight: 900;
+      color: var(--verde-claro);
+      letter-spacing: 0px;
+      line-height: 1;
+      transform: translateY(.05em); /* compensa o desenho da fonte Bebas Neue */
+      margin: 0 .5rem;
+    }
+    .nav-logo .nome {
+      font-size:1.2rem ; color: var(--branco); opacity: 1.8;
+      text-transform: uppercase; letter-spacing: 2px; line-height: 1.2;
+    }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      color: var(--branco); text-decoration: none;
+      font-size: 1.1rem; text-transform: uppercase;
+      letter-spacing: 0px; font-weight: 700;
+      position: relative; padding-bottom: 4px;
+      transition: color .3s;
+    }
+    nav ul a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: var(--verde-claro);
+      transition: width .3s;
+    }
+    nav ul a:hover { color: var(--verde-claro); }
+    nav ul a:hover::after { width: 100%; }
+
+    /* ── HERO ── */
+    .hero {
+      height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(28,43,30,.82) 0%, rgba(58,125,68,.55) 100%),
+        url('Img/PrimeiraSmbra.jpg') center/cover no-repeat;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 2rem;
+    }
+    .hero-badge {
+      background: var(--verde-claro);
+      color: var(--escuro); font-weight: 800;
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 3px; font-size: .8rem;
+      padding: .35rem 1.3rem; border-radius: 2px;
+      margin-bottom: 1.4rem; text-transform: uppercase;
+    }
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 800; color: #fff;
+      line-height: 1.05; letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 0 4px 24px rgba(0,0,0,.4);
+    }
+    .hero h1 span { color: var(--verde-claro); }
+    .hero p {
+      color: rgba(255,255,255,.85); font-size: 1.1rem;
+      max-width: 600px; margin: 1.2rem auto 2rem;
+      font-weight: 300; line-height: 1.7;
+    }
+    .btn-primary {
+      background: var(--verde-claro);
+      color: var(--escuro); font-weight: 800;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.05rem; letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: .9rem 2.4rem; border: none;
+      border-radius: 3px; cursor: pointer;
+      text-decoration: none; display: inline-block;
+      transition: background .3s, transform .2s;
+      box-shadow: 0 4px 20px rgba(109,191,103,.35);
+    }
+    .btn-primary:hover { background: var(--dourado); transform: translateY(-2px); }
+
+    /* scroll indicator */
+    .scroll-indicator {
+      position: absolute; bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      color: rgba(255,255,255,.6); font-size: .7rem; letter-spacing: 2px;
+    }
+    .scroll-indicator span { animation: bounce 1.6s infinite; }
+    @keyframes bounce {
+      0%,100%{transform:translateY(0);}50%{transform:translateY(6px);}
+    }
+
+    /* ── SECTION STYLES ── */
+    section { padding: 90px 2rem; }
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .78rem; letter-spacing: 4px;
+      text-transform: uppercase; color: var(--verde);
+      font-weight: 600; margin-bottom: .5rem;
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; text-transform: uppercase;
+      color: var(--escuro); margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+    .section-title span { color: var(--verde); }
+    .section-sub {
+      color: #5a6b5b; font-weight: 300;
+      line-height: 1.7; max-width: 620px;
+    }
+    .text-center { text-align: center; }
+    .text-center .section-sub { margin: 0 auto; }
+
+    /* ── SOBRE ── */
+    #sobre {
+      background: var(--escuro);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    #sobre .section-title { color: #fff; }
+    #sobre .section-label { color: var(--verde-claro); }
+    #sobre .section-sub { color: rgba(255,255,255,.65); }
+    .stats-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-top: 2rem;
+    }
+    .stat-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(109,191,103,.2);
+      border-radius: 6px; padding: 1.2rem;
+    }
+    .stat-card .num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.5rem; font-weight: 800;
+      color: var(--verde-claro);
+    }
+    .stat-card p { color: rgba(255,255,255,.55); font-size: .82rem; }
+    .sobre-img {
+      position: relative; border-radius: 8px; overflow: hidden;
+    }
+    .sobre-img img {
+      width: 100%; height: 420px; object-fit: cover; display: block;
+    }
+    .sobre-img::after {
+      content: ''; position: absolute; inset: 0;
+      border: 3px solid var(--verde-claro);
+      border-radius: 10px;
+      transform: translate(12px, 12px);
+      z-index: -1;
+    }
+
+    /* ── EQUIPE ── */
+    #equipe { background: var(--cinza); }
+    .team-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      gap: 2rem; margin-top: 3rem;
+    }
+    .team-card {
+      background: #fff;
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,.07);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .team-card:hover { transform: translateY(-8px); box-shadow: 0 1px 40px rgba(58,125,68,.15); }
+    .photo-frame { position: relative; width: 100%; height: 270px; overflow: hidden; background: #e5e5e5; }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .team-info {
+      padding: 1.1rem 1.9rem 1.6rem;
+      border-top: 3px solid var(--verde-claro);
+    }
+    .team-info h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.78rem; font-weight: 799;
+      text-transform: uppercase; color: var(--escuro);
+      margin-top: .6rem;
+    }
+    .team-info p { font-size: .82rem; color: #7a8f7b; margin-top: .3rem; }
+    .team-badge {
+      display: inline-block;
+      background: var(--verde); color: #fff;
+      font-size: .68rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: .25rem .8rem; border-radius: 2px; margin-top: .7rem;
+    }
+
+    /* ── PROJETO INSS (TABELAS) ── */
+    #projeto { background: var(--branco); }
+    .projeto-intro {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: center; margin-bottom: 4rem;
+    }
+    .fases-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .fase-card {
+      background: var(--escuro);
+      border-radius: 8px; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,.12);
+      transition: transform .3s;
+    }
+    .fase-card:hover { transform: scale(1.02); }
+    .fase-img { position: relative; }
+    .fase-img img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .fase-label {
+      position: absolute; top: 1rem; left: 1rem;
+      background: var(--verde-claro);
+      color: var(--escuro); font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: .78rem;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: .25rem .8rem; border-radius: 2px;
+    }
+    .fase-body { padding: 1.2rem; }
+    .fase-body h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.15rem; font-weight: 800;
+      color: #fff; text-transform: uppercase; margin-bottom: .4rem;
+    }
+    .fase-body p { font-size: .82rem; color: rgba(255,255,255,.6); line-height: 1.6; }
+
+    /* ── TABELA DETALHADA ── */
+    .table-section {
+      margin-top: 4rem;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%; border-collapse: collapse;
+      font-size: .88rem;
+    }
+    table thead {
+      background: var(--escuro); color: #fff;
+    }
+    table thead th {
+      padding: 1rem 1.2rem;
+      text-align: left;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem; letter-spacing: 1.5px;
+      text-transform: uppercase; font-weight: 600;
+    }
+    table tbody tr {
+      border-bottom: 1px solid #d8e8d6;
+      transition: background .2s;
+    }
+    table tbody tr:hover { background: #e8f5e5; }
+    table tbody td { padding: .9rem 1.2rem; color: #3a4a3c; }
+    table .status-ok {
+      display: inline-block;
+      background: var(--verde-claro); color: #fff;
+      font-size: .7rem; font-weight: 700;
+      padding: .2rem .7rem; border-radius: 20px;
+      letter-spacing: 1px;
+    }
+    table .status-prog {
+      display: inline-block;
+      background: var(--dourado); color: #fff;
+      font-size: .7rem; font-weight: 700;
+      padding: .2rem .7rem; border-radius: 20px;
+    }
+
+    /* ── BLOCOS ── */
+    #blocos {
+      background: var(--escuro);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    #blocos .section-title { color: #fff; }
+    #blocos .section-label { color: var(--verde-claro); }
+    #blocos .section-sub { color: rgba(255,255,255,.65); }
+    .blocos-features {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-top: 2rem;
+    }
+    .bloco-feat {
+      display: flex; align-items: flex-start; gap: .7rem;
+    }
+    .bloco-feat .icon {
+      width: 36px; height: 36px; min-width: 36px;
+      background: var(--verde); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1rem;
+    }
+    .bloco-feat h4 {
+      font-size: .88rem; font-weight: 700; color: #fff; margin-bottom: .2rem;
+    }
+    .bloco-feat p { font-size: .78rem; color: rgba(255,255,255,.5); line-height: 1.5; }
+    .blocos-img img {
+      width: 100%; border-radius: 8px;
+      box-shadow: 0 8px 40px rgba(0,0,0,.4);
+      object-fit: cover; height: 420px;
+    }
+
+    /* ── BIBLIOTECA ── */
+    #biblioteca { background: var(--cinza); }
+    .gallery-filter {
+      display: flex; gap: 1rem; flex-wrap: wrap; margin: 2rem 0;
+    }
+    .filter-btn {
+      background: #fff; border: 1.5px solid var(--verde);
+      color: var(--verde); font-weight: 700;
+      font-size: .8rem; letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: .5rem 1.4rem; border-radius: 3px;
+      cursor: pointer; transition: all .2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--verde); color: #fff;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .gallery-item {
+      border-radius: 6px; overflow: hidden;
+      position: relative; cursor: pointer;
+      box-shadow: 0 2px 12px rgba(0,0,0,.09);
+    }
+    .gallery-item img {
+      width: 100%; height: 200px; object-fit: cover;
+      display: block; transition: transform .4s;
+    }
+    .gallery-item:hover img { transform: scale(1.07); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(28,43,30,.85) 100%);
+      opacity: 0; transition: opacity .3s;
+      display: flex; align-items: flex-end; padding: 1rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay p {
+      color: #fff; font-size: .82rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+    .gallery-tag {
+      position: absolute; top: .7rem; right: .7rem;
+      background: var(--verde-claro); color: var(--escuro);
+      font-size: .65rem; font-weight: 800;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: .2rem .6rem; border-radius: 2px;
+    }
+    .gallery-count {
+      position: absolute; top: .7rem; left: .7rem;
+      background: rgba(28,43,30,.75); color: #fff;
+      font-size: .72rem; font-weight: 700;
+      padding: .25rem .55rem; border-radius: 2px;
+      display: flex; align-items: center; gap: .3rem;
+    }
+
+    /* ── CONTATO ── */
+    #contato {
+      background: url('Img/SegundaSmbra.jpg') center/cover no-repeat;
+      position: relative;
+    }
+    #contato::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(28,43,30,.88);
+    }
+    #contato > * { position: relative; z-index: 1; }
+    .contato-wrapper {
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: 4rem; align-items: start;
+    }
+    #contato .section-title { color: #fff; }
+    #contato .section-label { color: var(--verde-claro); }
+    #contato .section-sub { color: rgba(255,255,255,.6); }
+    .contact-infos { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-item {
+      display: flex; gap: 1rem; align-items: center;
+    }
+    .contact-item .ci-icon {
+      width: 44px; height: 44px; min-width: 44px;
+      background: var(--verde); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: #fff;
+    }
+    .contact-item h4 { color: #fff; font-size: .88rem; font-weight: 700; }
+    .contact-item p { color: rgba(255,255,255,.55); font-size: .82rem; }
+
+    .form-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(109,191,103,.2);
+      border-radius: 10px; padding: 2.5rem;
+      backdrop-filter: blur(6px);
+    }
+    .form-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.5rem; font-weight: 800;
+      color: #fff; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      letter-spacing: 1px;
+    }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label {
+      display: block; color: rgba(255,255,255,.6);
+      font-size: .78rem; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: .4rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(109,191,103,.25);
+      border-radius: 4px;
+      padding: .75rem 1rem;
+      color: #fff; font-family: 'Lato', sans-serif;
+      font-size: .9rem;
+      transition: border-color .3s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--verde-claro);
+    }
+    .form-group select option { background: var(--escuro); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0f1a10; padding: 2rem;
+      text-align: center;
+      border-top: 2px solid var(--verde);
+    }
+    footer .sigla {
+      font-family: 'Bebas Neue', 'Barlow Condensed', sans-serif;
+      font-size: 2.4rem; font-weight: 400;
+      color: var(--verde-claro);
+      letter-spacing: 6px;
+    }
+    footer p { color: rgba(255,255,255,.35); font-size: .8rem; margin-top: .5rem; }
+
+    /* ── MODAL CONFIRMAÇÃO ── */
+    .confirm-overlay {
+      position: fixed; inset: 0; z-index: 99999;
+      background: rgba(10,20,11,.85);
+      backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center;
+      padding: 1.5rem;
+    }
+    .confirm-overlay.open { display: flex; }
+    .confirm-modal {
+      background: var(--escuro);
+      border: 1px solid rgba(109,191,103,.3);
+      border-top: 4px solid var(--verde-claro);
+      border-radius: 12px;
+      padding: 3rem 2.5rem;
+      max-width: 480px; width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 80px rgba(0,0,0,.6);
+      animation: modalIn .4s cubic-bezier(.16,1,.3,1);
+    }
+    @keyframes modalIn {
+      from { opacity:0; transform:scale(.88) translateY(30px); }
+      to   { opacity:1; transform:scale(1)  translateY(0);     }
+    }
+    .confirm-icon {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: rgba(109,191,103,.15);
+      border: 2px solid var(--verde-claro);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; margin: 0 auto 1.4rem;
+    }
+    .confirm-modal h2 {
+      font-family: 'Bebas Neue', 'Barlow Condensed', sans-serif;
+      font-size: 1.6rem; letter-spacing: 3px;
+      color: var(--verde-claro); text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .confirm-modal p {
+      color: rgba(255,255,255,.75); font-size: .95rem;
+      line-height: 1.8; margin-bottom: .6rem;
+    }
+    .confirm-modal .confirm-slogan {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: 1rem;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: #fff; margin: 1.4rem 0 .4rem;
+    }
+    .confirm-modal .confirm-sigla {
+      font-family: 'Bebas Neue', 'Barlow Condensed', sans-serif;
+      font-size: 2rem; letter-spacing: 6px;
+      color: var(--verde-claro);
+    }
+    .confirm-close {
+      margin-top: 1.8rem;
+      background: var(--verde-claro);
+      color: var(--escuro); font-weight: 800;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem; letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: .75rem 2.2rem; border: none;
+      border-radius: 4px; cursor: pointer;
+      transition: background .3s;
+    }
+    .confirm-close:hover { background: var(--dourado); }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0,0,0,.92);
+      display: none; align-items: center;
+      justify-content: center; padding: 2rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      display: flex; flex-direction: column; align-items: center;
+      max-width: 90vw; max-height: 90vh;
+    }
+    .lightbox img {
+      max-width: 90vw; max-height: 78vh;
+      border-radius: 6px; object-fit: contain;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .lb-caption {
+      color: #fff; text-align: center; margin-top: 1rem;
+    }
+    .lb-caption #lb-title {
+      display: block; font-weight: 700; letter-spacing: .5px;
+      font-size: .95rem; text-transform: uppercase;
+    }
+    .lb-caption #lb-counter {
+      display: block; color: var(--verde-claro);
+      font-size: .8rem; margin-top: .3rem; letter-spacing: 1px;
+    }
+    .lightbox-close {
+      position: absolute; top: 1.5rem; right: 2rem;
+      color: #fff; font-size: 2.5rem;
+      cursor: pointer; font-weight: 300;
+      transition: color .2s; z-index: 2;
+    }
+    .lightbox-close:hover { color: var(--verde-claro); }
+    .lb-nav {
+      background: rgba(255,255,255,.12); border: none; color: #fff;
+      font-size: 2.2rem; line-height: 1; width: 3rem; height: 3rem;
+      border-radius: 50%; cursor: pointer; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s; z-index: 2;
+    }
+    .lb-nav:hover { background: var(--verde); }
+    @media (max-width: 700px) {
+      .lb-nav { width: 2.4rem; height: 2.4rem; font-size: 1.7rem; }
+      .lightbox { padding: 1rem; gap: .3rem; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #sobre, #blocos, .projeto-intro, .contato-wrapper {
+        grid-template-columns: 1fr; gap: 2rem;
+      }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .fases-grid { grid-template-columns: 1fr; }
+      nav ul { gap: 1rem; }
+    }
+    @media (max-width: 600px) {
+      .team-grid { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+      .stats-grid, .blocos-features { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- MODAL CONFIRMAÇÃO -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-modal">
+    <div class="confirm-icon">✅</div>
+    <h2>Mensagem Recebida!</h2>
+    <p>Seja bem-vindo à <strong style="color:#fff;">UNIDADE DE ENGENHARIA E CONSTRUÇÕES</strong>.<br>Agradecemos pelo seu contacto.</p>
+    <p>Informamos que a sua solicitação será analisada, e retornaremos em breve.</p>
+    <div class="confirm-slogan">Construímos o presente, e projetamos o futuro.</div>
+    <div class="confirm-sigla">UEC</div>
+    <button class="confirm-close" onclick="closeConfirm()">Fechar</button>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+  <button class="lb-nav lb-prev" onclick="event.stopPropagation(); lbNav(-1)">&#8249;</button>
+  <div class="lightbox-inner" onclick="event.stopPropagation()">
+    <img id="lb-img" src="" alt=""/>
+    <div class="lb-caption">
+      <span id="lb-title"></span>
+      <span id="lb-counter"></span>
+    </div>
+  </div>
+  <button class="lb-nav lb-next" onclick="event.stopPropagation(); lbNav(1)">&#8250;</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+   <div class="logo-img"> <img src="Img/ImageSCM.jpg" alt="Logótipo UEC"> </div>
+    <div class="sigla">UEC</div>
+    <div class="nome">Unidade de<br>Engenharia e<br>Construções</div>
+  </div>
+  <ul>
+    <li><a href="#sobre">Sobre Nós</a></li>
+    <li><a href="#equipe">Equipe</a></li>
+    <li><a href="#projeto">Projectos</a></li>
+    <li><a href="#blocos">Materiais</a></li>
+    <li><a href="#biblioteca">Biblioteca</a></li>
+    <li><a href="#contato">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="position:relative;">
+  <div class="hero-badge">✦ Qualidade · Compromisso · Excelência ✦</div>
+  <h1>Construímos o<br><span>presente, projetamos</span><br>o Futuro!</h1>
+  <p>Da fundação ao tecto, das estradas às pontes — a UEC transforma visões em obras reais com tecnologia, rigor e profissionalismo.</p>
+  <a href="#contato" class="btn-primary">Solicitar Orçamento</a>
+  <div class="scroll-indicator">
+    <span style="font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.5);">Desça para conhecer</span>
+    <span style="color:rgba(255,255,255,.5);font-size:1.3rem;">▾</span>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div>
+    <p class="section-label">Quem Somos</p>
+    <h2 class="section-title">Excelência em <span>Cada Obra</span></h2>
+    <p class="section-sub">A UNIDADE DE ENGENHARIA E CONSTRUÇÕES (UEC) é uma empresa especializada em projectos de construção civil de alta qualidade. Actuamos em casas, prédios, estradas, pontes e muito mais — sempre com compromisso, inovação e segurança.</p>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="num">+15</div><p>Obras Concluídas</p></div>
+      <div class="stat-card"><div class="num">+13</div><p>Anos de Experiência</p></div>
+      <div class="stat-card"><div class="num">+30</div><p>Profissionais Certificados</p></div>
+      <div class="stat-card"><div class="num">100%</div><p>Clientes Satisfeitos</p></div>
+    </div>
+  </div>
+<div class="sobre-img">
+    <img src="Img/Agora.jpg"  alt="Engenheiros UEC"/>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section id="equipe">
+  <div class="text-center">
+    <p class="section-label">Os Nossos Especialistas</p>
+    <h2 class="section-title">A Nossa <span>Equipe</span></h2>
+    <p class="section-sub">Profissionais qualificados e comprometidos em entregar soluções inteligentes e inovadoras, prontos para transformar o seu projecto numa realidade.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <!-- AJUSTE AQUI: o número depois de "center" controla o enquadramento vertical da foto.
+           0% = mostra o topo da foto | 100% = mostra a base da foto | 50% = centro.
+           Mude só o número (ex: 30%) e grave o ficheiro para reposicionar. -->
+      <div class="photo-frame">
+        <img src="fotoimagem" alt="Engenheiro" style="object-position: center 50%;"/>
+      </div>
+      <div class="team-info">
+        <h3>Eng.º Patrício Pires</h3>
+        <p>Director Geral & Engenheiro Civil</p>
+        <span class="team-badge">UEC · Direção</span>
+      </div>
+    </div>
+    <div class="team-card">
+       <!--AJUSTE AQUI: o número depois de "center" controla o enquadramento vertical da foto.
+           0% = mostra o topo da foto | 100% = mostra a base da foto | 50% = centro.
+           Mude só o número (ex: 30%) e grave o ficheiro para reposicionar. -->
+      <div class="photo-frame">
+        <img src="Img/Eusebio.jpg" alt="Engenheiro" style="object-position: center 20%;"/>
+      </div>
+      <div class="team-info">
+        <h3>ARQ. Eusébio Francisco</h3>
+        <p>Director Técnico & Arquitecto e Planificador Fisico</p>
+        <span class="team-badge">UEC · Direção</span>
+      </div>
+    </div>
+    <div class="team-card">
+      <!-- AJUSTE AQUI: o número depois de "center" controla o enquadramento vertical da foto.
+           0% = mostra o topo da foto | 100% = mostra a base da foto | 50% = centro.
+           Mude só o número (ex: 30%) e grave o ficheiro para reposicionar. -->
+      <div class="photo-frame">
+        <img src="Img/Eng_Meneses.jpg" alt="Engenheiro" style="object-position: center 10%;"/>
+      </div>
+      <div class="team-info">
+        <h3>Eng.º Meneses Chave</h3>
+        <p>Engenheiro Civil & Supervisor de Obras</p>
+        <span class="team-badge">UEC · Estruturas e Supervisão</span>
+      </div>
+    </div>
+    <div class="team-card">
+      <!-- AJUSTE AQUI: o número depois de "center" controla o enquadramento vertical da foto.
+           0% = mostra o topo da foto | 100% = mostra a base da foto | 50% = centro.
+           Mude só o número (ex: 30%) e grave o ficheiro para reposicionar. -->
+      <div class="photo-frame">
+        <img src="Img/Sarmento.jpg" alt="Engenheiro" style="object-position: center 08%;"/>
+      </div>
+      <div class="team-info">
+        <h3>Eng.º Lucilio Sarmento</h3>
+        <p>Engenheiro Civil</p>
+        <span class="team-badge">UEC · Chefe de Planificação e Orçamento</span>
+      </div>
+    </div>
+    <div class="team-card">
+      <!-- AJUSTE AQUI: o número depois de "center" controla o enquadramento vertical da foto.
+           0% = mostra o topo da foto | 100% = mostra a base da foto | 50% = centro.
+           Mude só o número (ex: 30%) e grave o ficheiro para reposicionar. -->
+      <div class="photo-frame">
+        <img src="Img/Orlando.jpg" alt="Engenheiro" style="object-position: center 13%;"/>
+      </div>
+      <div class="team-info">
+        <h3>Eng.º Orlando Mutuali</h3>
+        <p>Engenheiro Electronico & Telecomunicações</p>
+        <span class="team-badge">UEC · Energia e Electricidade</span>
+      </div>
+    </div>
+    <div class="team-card">
+      <!-- AJUSTE AQUI: o número depois de "center" controla o enquadramento vertical da foto.
+           0% = mostra o topo da foto | 100% = mostra a base da foto | 50% = centro.
+           Mude só o número (ex: 30%) e grave o ficheiro para reposicionar. -->
+      <div class="photo-frame">
+        <img src="Img/Francisco.jpg" alt="Engenheiro" style="object-position: center 06%;"/>
+      </div>
+      <div class="team-info">
+        <h3>Benedito Dauene</h3>
+        <p>Engenheiro Hidráulico & Especialista em Sistemas de Água e Saneamento</p>
+        <span class="team-badge">UEC · Hidráulica e Saneamento</span>
+      </div>
+    </div>
+    <div class="team-card">
+      <!-- AJUSTE AQUI: o número depois de "center" controla o enquadramento vertical da foto.
+           0% = mostra o topo da foto | 100% = mostra a base da foto | 50% = centro.
+           Mude só o número (ex: 30%) e grave o ficheiro para reposicionar. -->
+      <div class="photo-frame">
+        <img src="Img/MINEZES.jpeg" alt="Engenheiro" style="object-position: center 50%;"/>
+      </div>
+      <div class="team-info">
+        <h3>Eng.º Xadreque Pedro</h3>
+        <p>Engenheiro de Infraestruturas & Estradas</p>
+        <span class="team-badge">UEC · Infraestruturas</span>
+      </div>
+    </div>
+    <div class="team-card">
+      <!-- AJUSTE AQUI: o número depois de "center" controla o enquadramento vertical da foto.
+           0% = mostra o topo da foto | 100% = mostra a base da foto | 50% = centro.
+           Mude só o número (ex: 30%) e grave o ficheiro para reposicionar. -->
+      <div class="photo-frame">
+        <img src="Img/Assuate.jpg" alt="Engenheiro" style="object-position: center 28%;"/>
+      </div>
+      <div class="team-info">
+        <h3>Sérgio Momade</h3>
+        <p>Encarregado de Equpe</p>
+        <span class="team-badge">UEC · Supervisão e Coordenação de Equipe</span>
+      </div>
+    </div>
+    <div class="team-card">
+      <!-- AJUSTE AQUI: o número depois de "center" controla o enquadramento vertical da foto.
+           0% = mostra o topo da foto | 100% = mostra a base da foto | 50% = centro.
+           Mude só o número (ex: 30%) e grave o ficheiro para reposicionar. -->
+      <div class="photo-frame">
+        <img src="Img/Coimbra.jpg" alt="Chefe de Assuntos Sociais" style="object-position: center 26%;"/>
+      </div>
+      <div class="team-info">
+        <h3>Júlio Coimbra</h3>
+        <p>Chefe de Assuntos Sociais e Marketing</p>
+        <span class="team-badge">UEC · Assuntos Sociais e Marketing</span>
+      </div>
+    </div>
+    <div class="team-card">
+      <!-- AJUSTE AQUI: o número depois de "center" controla o enquadramento vertical da foto.
+           0% = mostra o topo da foto | 100% = mostra a base da foto | 50% = centro.
+           Mude só o número (ex: 30%) e grave o ficheiro para reposicionar. -->
+      <div class="photo-frame">
+        <img src="Img/Helder.jpg" alt="Recursos Humanos" style="object-position: center 27%;"/>
+      </div>
+      <div class="team-info">
+        <h3>Hélder Menezes</h3>
+        <p>Gestor de Recursos Humanos</p>
+        <span class="team-badge">UEC · Recursos Humanos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETO INSS -->
+<section id="projeto">
+  <div class="text-center">
+    <p class="section-label">Obra em Destaque</p>
+    <h2 class="section-title">Projecto <span>INSS</span> - Da Fundação ao Término</h2>
+    <p class="section-sub">Acompanhe as fases completas de um dos nossos maiores projectos institucionais, realizado com rigor e excelência técnica.</p>
+  </div>
+
+  <div class="fases-grid" style="margin-top:3rem;">
+    <div class="fase-card">
+      <div class="fase-img">
+        <img src="Img/FundacaoEterraPlanagem.jpg" alt="Fase 1"/>
+        <span class="fase-label">Fase 1</span>
+      </div>
+      <div class="fase-body">
+        <h3>Fundação & Terraplenagem</h3>
+        <p>Trabalhos iniciais de limpeza do terreno, escavação e execução das fundações em betão armado, garantindo estabilidade total.</p>
+      </div>
+    </div>
+    <div class="fase-card">
+      <div class="fase-img">
+        <img src="Img/EstruturaPilares.jpg" alt="Fase 2"/>
+        <span class="fase-label">Fase 2</span>
+      </div>
+      <div class="fase-body">
+        <h3>Estrutura & Pilares</h3>
+        <p>Levantamento da estrutura em betão armado: pilares, vigas e lajes construídas com precisão milimétrica e materiais certificados.</p>
+      </div>
+    </div>
+    <div class="fase-card">
+      <div class="fase-img">
+        <img src="Img/AlvanariaRevestimento.jpg" alt="Fase 3"/>
+        <span class="fase-label">Fase 3</span>
+      </div>
+      <div class="fase-body">
+        <h3>Alvenaria, Instalações & Cobertura</h3>
+        <p>Elevação das paredes com blocos UEC, execução das instalações eléctricas e hidráulicas, e montagem da cobertura com estrutura metálica e telha.</p>
+      </div>
+    </div>
+    <div class="fase-card">
+      <div class="fase-img">
+        <img src="Img/AcabamentoeEntrega.jpg" alt="Fase 4"/>
+        <span class="fase-label">Fase 4 · Concluído</span>
+      </div>
+      <div class="fase-body">
+        <h3>Acabamento, Vistoria & Entrega</h3>
+        <p>Pintura e acabamentos finais, vistoria técnica de conformidade e entrega oficial da obra ao cliente com todas as certificações e garantias exigidas.</p>
+      </div>
+    </div>
+
+    </div>
+  </div>
+  </section>
+
+<!-- MATERIAIS / BLOCOS -->
+<section id="blocos">
+  <div>
+    <p class="section-label">Fábrica de Material de Construção</p>
+    <h2 class="section-title">Blocos & Pavês <span>UEC</span><br>Alta Qualidade</h2>
+    <p class="section-sub">A UEC possui máquina industrial de última geração para o fabrico de blocos de concreto e pavês. Faça a sua encomenda - produzimos a quantidade que precisar, com qualidade incomparável.</p>
+    <div class="blocos-features">
+      <div class="bloco-feat">
+        <div class="icon">💪</div>
+        <div>
+          <h4>Alta Resistência</h4>
+          <p>Blocos e pavês com resistência superior a 6 MPa, ideais para qualquer tipo de obra.</p>
+        </div>
+      </div>
+      <div class="bloco-feat">
+        <div class="icon">📐</div>
+        <div>
+          <h4>Dimensões Precisas</h4>
+          <p>Fabricados com tolerâncias milimétricas para facilitar o assentamento.</p>
+        </div>
+      </div>
+      <div class="bloco-feat">
+        <div class="icon">🏭</div>
+        <div>
+          <h4>Produção em Escala</h4>
+          <p>Capacidade de produzir milhares de blocos e pavês por dia para grandes obras.</p>
+        </div>
+      </div>
+      <div class="bloco-feat">
+        <div class="icon">✅</div>
+        <div>
+          <h4>Qualidade Certificada</h4>
+          <p>Todos os produtos respeitam normas técnicas e passam por controlo de qualidade rigoroso.</p>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:1rem;margin-top:1.5rem;">
+      <a href="#contato" class="btn-primary">Encomendar Blocos</a>
+      <a href="#contato" class="btn-primary" style="background:transparent;border:2px solid var(--verde-claro);color:var(--verde-claro);">Encomendar Pavês</a>
+    </div>
+  </div>
+
+  <!-- Imagens: 2 máquinas + 4 produtos -->
+  <div style="display:flex;flex-direction:column;gap:1rem;">
+    <!-- Máquinas -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;">
+      <img src="Img/Maquina1.jpg" alt="Máquina de Blocos UEC 1"
+           style="width:100%;height:160px;object-fit:cover;border-radius:8px;border:1px solid rgba(109,191,103,.2);"/>
+      <img src="Img/Maquina2.jpg" alt="Máquina de Blocos UEC 2"
+           style="width:100%;height:160px;object-fit:cover;border-radius:8px;border:1px solid rgba(109,191,103,.2);"/>
+    </div>
+    <!-- Produtos: blocos e pavês -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;">
+      <img src="Img/Bloco1.jpg" alt="Bloco UEC"
+           style="width:100%;height:130px;object-fit:cover;border-radius:8px;border:1px solid rgba(109,191,103,.2);"/>
+      <img src="Img/Paves1.jpg" alt="Pavê UEC"
+           style="width:100%;height:130px;object-fit:cover;border-radius:8px;border:1px solid rgba(109,191,103,.2);"/>
+      <img src="Img/Bloco2.jpg" alt="Blocos empilhados"
+           style="width:100%;height:130px;object-fit:cover;border-radius:8px;border:1px solid rgba(109,191,103,.2);"/>
+      <img src="Img/Pave2.jpg" alt="Pavês aplicados"
+           style="width:100%;height:130px;object-fit:cover;border-radius:8px;border:1px solid rgba(109,191,103,.2);"/>
+    </div>
+  </div>
+</section>
+
+<!-- BIBLIOTECA -->
+<section id="biblioteca">
+  <div class="text-center">
+    <p class="section-label">Portfólio</p>
+    <h2 class="section-title">Biblioteca de <span>Obras</span></h2>
+    <p class="section-sub">Galeria das nossas obras concluídas e em curso. Cada projecto é uma prova do nosso compromisso com a excelência.</p>
+  </div>
+  <div class="gallery-filter">
+    <button class="filter-btn active" onclick="filterGallery('todos',this)">Todos</button>
+    <!-- <button class="filter-btn" onclick="filterGallery('casas',this)">Casas</button> -->
+    <!-- <button class="filter-btn" onclick="filterGallery('predios',this)">Prédios</button> -->
+    <button class="filter-btn" onclick="filterGallery('Instituições',this)">Instituições</button>
+    <!-- <button class="filter-btn" onclick="filterGallery('estradas',this)">Estradas</button> -->
+    <!-- <button class="filter-btn" onclick="filterGallery('pontes',this)">Pontes</button> -->
+  </div>
+  <div class="gallery-grid" id="gallery"></div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="contato-wrapper">
+    <div>
+      <p class="section-label">Fale Connosco</p>
+      <h2 class="section-title">Entre em <span style="color:var(--verde-claro);">Contacto</span></h2>
+      <p class="section-sub">Pronto para construir o seu sonho? Contacte-nos e receba um orçamento personalizado sem compromisso.</p>
+      <div class="contact-infos">
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div><h4>Morada</h4><p>Rua Armando Tivane nº 21254, Infulene A, Q-14 · Maputo-Moçambique</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📞</div>
+          <div><h4>Telefone / WhatsApp</h4><p>+258846202909 · Seg–Sext, 08h–15h</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">✉️</div>
+          <div><h4>E-mail</h4><p>chicofrancisco2204@gmail.com</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">🕒</div>
+          <div><h4>Horário</h4><p>Segunda a Sexta · 08h30 – 15h30</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="form-card">
+      <h3>Solicitar Orçamento</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome Completo</label>
+          <input type="text" placeholder="O seu nome"/>
+        </div>
+        <div class="form-group">
+          <label>Telefone / WhatsApp</label>
+          <input type="tel" placeholder="+258 ..."/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>E-mail</label>
+        <input type="email" placeholder="email@exemplo.com"/>
+      </div>
+      <div class="form-group">
+        <label>Tipo de Projecto</label>
+        <select>
+          <option value="">Seleccione o tipo de obra...</option>
+          <option>Casa Residencial</option>
+          <option>Prédio / Edifício</option>
+          <option>Estrada / Via</option>
+          <option>Ponte / Viaduto</option>
+          <option>Obra Institucional</option>
+          <option>Encomenda de Blocos UEC</option>
+          <option>Encomenda de Pavês UEC</option>
+          <option>Encomenda de Blocos & Pavês UEC</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensagem</label>
+        <textarea placeholder="Descreva o seu projecto, localização, área aproximada..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;" onclick="submitForm()">
+        📲 Enviar via WhatsApp &amp; E-mail
+      </button>
+      <p id="form-msg" style="color:var(--verde-claro);margin-top:.8rem;font-size:.85rem;display:none;text-align:center;font-weight:700;">
+        </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="sigla">UEC</div>
+  <p style="color:rgba(255,255,255,.5);margin-top:.3rem;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;">Unidade de Engenharia e Construções</p>
+  <p style="margin-top:.7rem;">© 2026 UEC · Todos os direitos reservados · Maputo-Moçambique</p>
+</footer>
+
+<script>
+  // ── DADOS DAS OBRAS (BIBLIOTECA) ──────────────────────────
+  // Cada projeto representa UMA obra. "images" guarda TODA a evolução,
+  // da fundação até ao término — a última imagem do array é sempre
+  // a foto da obra concluída, e é essa que aparece como capa na grelha.
+  const projects = [
+    {
+      id: 'inss-cdelgado',
+      cat: 'Instituições',
+      tag: 'INSS',
+      title: 'Projecto INSS · C.Delgado',
+      images: [
+        'Img/INSS01.jpg', // estrutura
+        'Img/INSS02.jpg',
+        'Img/INSS03.jpg',
+        'Img/INSS04.jpg',
+        'Img/INSS05.jpg',
+        'Img/INSS06.jpg',
+        'Img/INSS07.jpg',
+        'Img/INSS08.jpg',
+        'Img/INSS09.jpg',
+        'Img/INSS10.jpg',
+        'Img/INSS11.jpg',
+        'Img/INSS12.jpg',
+        'Img/Galeria1.jpg',
+        'Img/Galeria2.jpg',
+        'Img/Galeria3.jpg',
+        'Img/AcabamentoeEntrega.jpg',
+        'Img/INSS13.jpg',
+        'Img/INSS14.jpg',
+        'Img/INSS15.jpg',
+        'Img/INSS16.jpg',
+        'Img/INSS17.jpg',
+        'Img/INSS18.jpg',
+        'Img/INSS19.jpg',
+        'Img/INSS20.jpg',
+        'Img/INSS21.jpg',
+        'Img/INSS22.jpg',
+        'Img/INSS23.jpg',
+        'Img/INSS24.jpg',
+        'Img/INSS25.jpg',
+        'Img/INSS26.jpg',
+        'Img/INSS27.jpg',
+        'Img/INSS28.jpg',
+        'Img/INSS29.jpg',
+        'Img/INSS30.jpg',
+        'Img/INSS31.jpg',
+        'Img/INSS32.jpg',
+        'Img/INSS33.jpg',
+        'Img/INSS34.jpg',
+        'Img/INSS35.jpg',
+        'Img/INSS36.jpg',
+        'Img/INSS37.jpg',
+        'Img/INSS38.jpg',
+        'Img/INSS39.jpg',
+        'Img/INSS40.jpg',
+        'Img/Vistoria e Entrega.jpg' // obra concluída/entregue → capa 
+    ]
+      }
+   
+  ];
+
+  let currentProject = null;
+  let currentIndex = 0;
+  let currentFilter = 'todos';
+
+  // Desenha a grelha: 1 cartão por obra, capa = última imagem (concluída)
+  function renderGallery() {
+    const grid = document.getElementById('gallery');
+    grid.innerHTML = '';
+    projects
+      .filter(p => currentFilter === 'todos' || p.cat === currentFilter)
+      .forEach(p => {
+        const cover = p.images[p.images.length - 1];
+        const item = document.createElement('div');
+        item.className = 'gallery-item';
+        item.dataset.cat = p.cat;
+        item.onclick = () => openProjectGallery(p.id);
+        item.innerHTML = `
+          <img src="${cover}" alt="${p.title}"/>
+          <span class="gallery-tag">${p.tag}</span>
+          ${p.images.length > 1 ? `<span class="gallery-count">📷 ${p.images.length}</span>` : ''}
+          <div class="gallery-overlay"><p>${p.title}</p></div>
+        `;
+        grid.appendChild(item);
+      });
+  }
+
+  // Filtro
+  function filterGallery(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = cat;
+    renderGallery();
+  }
+
+  // ── GALERIA DA OBRA (LIGHTBOX COM NAVEGAÇÃO) ──────────────
+  // Abre já na foto concluída; permite percorrer toda a evolução
+  // da obra (fundação → término) com setas, teclado ou deslize.
+  function openProjectGallery(id) {
+    currentProject = projects.find(p => p.id === id);
+    if (!currentProject) return;
+    currentIndex = currentProject.images.length - 1;
+    updateLightbox();
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function updateLightbox() {
+    const p = currentProject;
+    const multi = p.images.length > 1;
+    document.getElementById('lb-img').src = p.images[currentIndex];
+    document.getElementById('lb-img').alt = p.title;
+    document.getElementById('lb-title').textContent = p.title;
+    document.getElementById('lb-counter').textContent = multi ? `Foto ${currentIndex + 1} de ${p.images.length}` : '';
+    document.querySelector('.lb-prev').style.display = multi ? 'flex' : 'none';
+    document.querySelector('.lb-next').style.display = multi ? 'flex' : 'none';
+  }
+
+  function lbNav(dir) {
+    if (!currentProject) return;
+    const len = currentProject.images.length;
+    currentIndex = (currentIndex + dir + len) % len;
+    updateLightbox();
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+    currentProject = null;
+  }
+
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'ArrowRight') lbNav(1);
+    if (e.key === 'ArrowLeft') lbNav(-1);
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  // Deslizar (swipe) no telemóvel/HTML para percorrer as fotos da obra
+  (function () {
+    const lb = document.getElementById('lightbox');
+    let touchStartX = 0;
+    lb.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) lbNav(diff < 0 ? 1 : -1);
+    }, { passive: true });
+  })();
+
+  renderGallery();
+
+  // Form — envio para WhatsApp + Email
+  function submitForm() {
+    // Recolher dados do formulário
+    const inputs = document.querySelectorAll('.form-card input, .form-card select, .form-card textarea');
+    const nome     = inputs[0].value.trim();
+    const telefone = inputs[1].value.trim();
+    const email    = inputs[2].value.trim();
+    const tipo     = inputs[3].value.trim();
+    const mensagem = inputs[4].value.trim();
+
+    if (!nome || !tipo) {
+      alert('Por favor, preencha pelo menos o Nome e o Tipo de Projecto.');
+      return;
+    }
+
+    // ── CONFIGURAÇÃO ──────────────────────────────────────
+    const WHATSAPP_NUMBER = '258846202909'; // Número que recebe o orçamento
+    const EMAIL_DESTINO   = 'chicofrancisco2204@gmail.com'; // E-mail que recebe o orçamento
+    // ─────────────────────────────────────────────────────
+
+    const dataHora = new Date().toLocaleString('pt-PT');
+
+    // Mensagem formatada para WhatsApp
+    const waTexto =
+`🏗️ *NOVO ORÇAMENTO SOLICITADO — UEC*
+━━━━━━━━━━━━━━━━━━━━
+👤 *Nome:* ${nome || '—'}
+📞 *Telefone/WhatsApp:* ${telefone || '—'}
+📧 *E-mail:* ${email || '—'}
+🏠 *Tipo de Projecto:* ${tipo || '—'}
+━━━━━━━━━━━━━━━━━━━━
+📝 *Mensagem:*
+${mensagem || '(sem mensagem adicional)'}
+━━━━━━━━━━━━━━━━━━━━
+🕒 Recebido em: ${dataHora}`;
+
+    const waURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waTexto)}`;
+
+    // Corpo do e-mail
+    const emailAssunto = `Novo Orçamento Solicitado — ${tipo} | ${nome}`;
+    const emailCorpo =
+`NOVO ORÇAMENTO SOLICITADO - UEC
+================================
+Nome: ${nome || '—'}
+Telefone/WhatsApp: ${telefone || '—'}
+E-mail do Cliente: ${email || '—'}
+Tipo de Projecto: ${tipo || '—'}
+--------------------------------
+Mensagem:
+${mensagem || '(sem mensagem adicional)'}
+--------------------------------
+Recebido em: ${dataHora}`;
+
+    const mailURL = `mailto:${EMAIL_DESTINO}?subject=${encodeURIComponent(emailAssunto)}&body=${encodeURIComponent(emailCorpo)}`;
+
+    const msg = document.getElementById('form-msg');
+    const btn = document.querySelector('.form-card button');
+    const linkWa = `<a href="${waURL}" target="_blank" style="color:inherit;text-decoration:underline;">Abrir WhatsApp e carregar em Enviar</a>`;
+    const mostrar = texto => { msg.innerHTML = texto + '<br>' + linkWa; msg.style.display = 'block'; };
+
+    // 1. WhatsApp: abre com a mensagem pronta (a pessoa carrega em Enviar)
+    window.open(waURL, '_blank');
+
+    // 2. E-mail: enviado directamente pela página, através do FormSubmit
+    btn.disabled = true;
+    mostrar('A enviar o e-mail…');
+
+    fetch(`https://formsubmit.co/ajax/${EMAIL_DESTINO}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: emailAssunto,
+        _template: 'table',
+        'Nome': nome,
+        'Telefone/WhatsApp': telefone || '—',
+        email: email || 'não indicado',
+        'Tipo de Projecto': tipo,
+        'Mensagem': mensagem || '(sem mensagem adicional)',
+        'Data': dataHora
+      })
+    })
+      .then(r => r.json())
+      .then(d => {
+        if (String(d.success) !== 'true') throw new Error(d.message);
+        mostrar('✅ E-mail enviado à UEC. Falta confirmar o envio no WhatsApp.');
+        document.getElementById('confirmOverlay').classList.add('open');
+        document.body.style.overflow = 'hidden';
+      })
+      .catch(() => {
+        mostrar(`⚠️ O e-mail não foi enviado. <a href="${mailURL}" style="color:inherit;text-decoration:underline;">Enviar pela sua aplicação de e-mail</a>`);
+      })
+      .finally(() => { btn.disabled = false; });
+  }
+
+  function closeConfirm() {
+    document.getElementById('confirmOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.team-card, .fase-card, .gallery-item, .stat-card');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = e.target.style.transform.replace('translateY(30px)','translateY(0)');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    el.style.transform += ' translateY(30px)';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
